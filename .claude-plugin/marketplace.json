@@ -1,0 +1,9 @@
+{
+  "name": "dev-digest-ai-marketplace",
+  "owner": {
+    "name": "vpmoon"
+  },
+  "description": "A curated Claude Code plugin marketplace for developers.",
+  "homepage": "https://github.com/vpmoon/dev-digest-ai-marketplace",
+  "plugins": []
+}
