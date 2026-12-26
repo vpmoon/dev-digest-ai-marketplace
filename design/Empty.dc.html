@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Empty marketplace</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0e1116;color-scheme:dark}
+.mk a{color:#e9ecf0}.mk a:hover{color:#ffd84d}
+.mk :focus-visible{outline:2px solid #ffd84d;outline-offset:3px}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0e1116"><dc-import name="Main" empty="{{ true }}" hint-size="100%,860px"></dc-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":860}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+{
+  "generatedAt": "2026-12-26T10:00:00Z",
+  "marketplace": {
+    "name": "dev-digest-ai-marketplace",
+    "owner": "vpmoon",
+    "homepage": "https://github.com/vpmoon/dev-digest-ai-marketplace",
+    "installCommandPrefix": "claude plugin install",
+    "marketplaceInstall": "claude plugin marketplace add vpmoon/dev-digest-ai-marketplace",
+    "lastUpdated": "2026-12-26"
+  },
+  "plugins": [
+    {
+      "name": "api-contract-guard",
+      "displayName": "API Contract Guard",
+      "version": "1.2.0",
+      "description": "Checks OpenAPI changes for breaking edits before they reach review.",
+      "license": "MIT",
+      "author": { "name": "vpmoon" },
+      "keywords": ["openapi", "api", "review"],
+      "readme": "# api-contract-guard\n\nCompares OpenAPI documents and surfaces changes that would break existing clients before they reach review.\n\n## Usage\n\nRun the check on a pull request:\n\n```bash\n/check-contract\n```\n\n## What it looks for\n\n- Removed endpoints or fields.\n- Renamed parameters without aliases.\n- Changed response types for existing endpoints.\n",
+      "changelog": "## [1.2.0] - 2026-12-10\n- Added support for OpenAPI 3.1.\n\n## [1.1.0] - 2026-10-02\n- Reports renamed parameters as a separate category.\n",
+      "skills": [
+        { "name": "diff-contract", "description": "Compares two OpenAPI files and lists breaking changes.", "frontmatter": { "allowed-tools": ["Read", "Grep"], "model": "sonnet" }, "body": "Diff the two OpenAPI files in `.contract/`. Group findings by severity." },
+        { "name": "write-migration-note", "description": "Explains a breaking change to API consumers.", "frontmatter": { "allowed-tools": ["Read", "Write"], "model": "sonnet" }, "body": "Draft a short migration note for each breaking change found." }
+      ],
+      "agents": [
+        { "name": "contract-reviewer", "description": "Reviews endpoint changes.", "frontmatter": { "tools": "Read, Grep, Glob", "model": "sonnet" }, "body": "Review endpoint changes. Call out breaking edits inline." }
+      ],
+      "commands": [
+        { "name": "check-contract", "description": "Runs the contract check.", "frontmatter": { "allowed-tools": "Read, Grep, Bash", "model": "sonnet" }, "body": "Run the diff-contract skill on the staged changes." }
+      ],
+      "hooks": { "present": false },
+      "stats": { "skillsCount": 2, "agentsCount": 1, "commandsCount": 1, "hooksCount": 0 }
+    },
+    {
+      "name": "changelog-keeper",
+      "displayName": "Changelog Keeper",
+      "version": "0.9.1",
+      "description": "Turns merged pull requests into a Keep a Changelog entry.",
+      "license": "MIT",
+      "author": { "name": "vpmoon" },
+      "keywords": ["changelog", "release", "git"],
+      "readme": "# changelog-keeper\n\nGenerates Keep a Changelog entries from merged PRs. Groups by type and drafts the release block.\n\n## Usage\n\n```bash\n/changelog\n/bump\n```\n",
+      "changelog": "## [0.9.1] - 2026-12-01\n- Fixes the grouping of chore commits.\n",
+      "skills": [
+        { "name": "draft-entry", "description": "Groups commits by type and drafts the release entry.", "frontmatter": { "allowed-tools": ["Read", "Bash"], "model": "sonnet" }, "body": "Read git log since the last tag and draft the entry." }
+      ],
+      "agents": [],
+      "commands": [
+        { "name": "changelog", "description": "Updates CHANGELOG.md.", "frontmatter": { "allowed-tools": "Read, Write, Bash", "model": "sonnet" }, "body": "Update CHANGELOG.md with the latest entry." },
+        { "name": "bump", "description": "Suggests the next version.", "frontmatter": { "allowed-tools": "Read, Bash", "model": "sonnet" }, "body": "Suggest a semver bump from the draft entry." }
+      ],
+      "hooks": { "present": false },
+      "stats": { "skillsCount": 1, "agentsCount": 0, "commandsCount": 2, "hooksCount": 0 }
+    },
+    {
+      "name": "commit-scribe",
+      "displayName": "Commit Scribe",
+      "version": "2.0.0",
+      "description": "Writes conventional commit messages from the staged diff.",
+      "license": "MIT",
+      "author": { "name": "vpmoon" },
+      "keywords": ["git", "commit", "conventional-commits"],
+      "readme": "# commit-scribe\n\nDrafts conventional commit messages from your staged diff.\n\n## Usage\n\n```bash\n/commit\n```\n",
+      "changelog": "## [2.0.0] - 2026-11-20\n- Rewrites bodies with a stricter conventional-commit grammar.\n",
+      "skills": [
+        { "name": "write-commit-message", "description": "Summarises the staged diff.", "frontmatter": { "allowed-tools": ["Read", "Bash"], "model": "sonnet" }, "body": "Read the staged diff and write a conventional commit message." }
+      ],
+      "agents": [],
+      "commands": [
+        { "name": "commit", "description": "Commits with a drafted message.", "frontmatter": { "allowed-tools": "Read, Bash", "model": "sonnet" }, "body": "Commit using the drafted message." }
+      ],
+      "hooks": {
+        "present": true,
+        "summary": ["PreToolUse"],
+        "raw": { "hooks": { "PreToolUse": [{ "matcher": "Bash", "hooks": [{ "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/block-amend.sh" }] }] } }
+      },
+      "stats": { "skillsCount": 1, "agentsCount": 0, "commandsCount": 1, "hooksCount": 1 }
+    },
+    {
+      "name": "docs-drift",
+      "displayName": "Docs Drift",
+      "version": "1.1.0",
+      "description": "Finds README sections and code comments that no longer match the code.",
+      "license": "MIT",
+      "author": { "name": "vpmoon" },
+      "keywords": ["docs", "readme", "maintenance"],
+      "readme": "# docs-drift\n\nFinds documentation that drifted away from the code.\n",
+      "changelog": "## [1.1.0] - 2026-11-05\n- Checks claims about environment variables.\n",
+      "skills": [
+        { "name": "compare-readme", "description": "Checks README claims against source.", "frontmatter": { "allowed-tools": ["Read", "Grep"], "model": "sonnet" }, "body": "Walk every claim in README and verify it against the code." },
+        { "name": "stale-comments", "description": "Finds outdated comments.", "frontmatter": { "allowed-tools": ["Read", "Grep"], "model": "sonnet" }, "body": "Flag comments that no longer match the function they describe." }
+      ],
+      "agents": [
+        { "name": "docs-auditor", "description": "Reads docs next to the code they describe.", "frontmatter": { "tools": "Read, Grep, Glob", "model": "sonnet" }, "body": "Audit every doc block against its paired code." }
+      ],
+      "commands": [],
+      "hooks": { "present": false },
+      "stats": { "skillsCount": 2, "agentsCount": 1, "commandsCount": 0, "hooksCount": 0 }
+    },
+    {
+      "name": "migration-pilot",
+      "displayName": "Migration Pilot",
+      "version": "1.0.3",
+      "description": "Plans and rehearses SQL schema migrations, with a rollback for each step.",
+      "license": "Apache-2.0",
+      "author": { "name": "vpmoon" },
+      "keywords": ["sql", "database", "migrations"],
+      "readme": "# migration-pilot\n\nPlans and rehearses SQL schema migrations.\n\n## Usage\n\n```bash\n/migrate-plan\n/migrate-rehearse\n```\n",
+      "changelog": "## [1.0.3] - 2026-10-28\n- Rolls back partial runs cleanly.\n",
+      "skills": [
+        { "name": "plan-migration", "description": "Splits a schema change into safe steps.", "frontmatter": { "allowed-tools": ["Read", "Write"], "model": "sonnet" }, "body": "Break the migration into reversible steps." },
+        { "name": "write-rollback", "description": "Writes the reverse of each step.", "frontmatter": { "allowed-tools": ["Read", "Write"], "model": "sonnet" }, "body": "For every step, write its inverse." },
+        { "name": "rehearse", "description": "Runs the plan on a local copy.", "frontmatter": { "allowed-tools": ["Read", "Bash"], "model": "sonnet" }, "body": "Run the plan on a shadow database and report." }
+      ],
+      "agents": [
+        { "name": "schema-reviewer", "description": "Looks for locks and data loss.", "frontmatter": { "tools": "Read, Grep, Bash", "model": "sonnet" }, "body": "Review the plan for implicit locks and data loss." }
+      ],
+      "commands": [
+        { "name": "migrate-plan", "description": "Starts a plan.", "frontmatter": { "allowed-tools": "Read, Write", "model": "sonnet" }, "body": "Start a new migration plan." },
+        { "name": "migrate-rehearse", "description": "Rehearses a plan.", "frontmatter": { "allowed-tools": "Read, Bash", "model": "sonnet" }, "body": "Rehearse the current plan." }
+      ],
+      "hooks": {
+        "present": true,
+        "summary": ["PreToolUse"],
+        "raw": { "hooks": { "PreToolUse": [{ "matcher": "Bash", "hooks": [{ "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/block-destructive-sql.sh" }] }] } }
+      },
+      "stats": { "skillsCount": 3, "agentsCount": 1, "commandsCount": 2, "hooksCount": 1 }
+    },
+    {
+      "name": "pr-review-crew",
+      "displayName": "PR Review Crew",
+      "version": "1.4.0",
+      "description": "Reviews a pull request from three angles: correctness, security and tests.",
+      "license": "MIT",
+      "author": { "name": "vpmoon" },
+      "keywords": ["code-review", "security", "testing", "github"],
+      "readme": "Three reviewers read the same pull request, each with one job. Their findings are merged into a single comment, so you read one list instead of three.\n\n## Usage\n\nReview a pull request by number:\n\n```bash\n/review-pr 128\n```\n\nOr review what you have staged, before you push:\n\n```bash\n/review-staged src/\n```\n\n## Requirements\n\n- Git 2.30 or later\n- The GitHub CLI, signed in, for `/review-pr`\n",
+      "changelog": "## [1.4.0] - 2026-12-18\n- Added the test-reviewer agent\n- Added /review-staged\n\n## [1.3.0] - 2026-11-30\n- Findings are now merged into one comment\n",
+      "skills": [
+        {
+          "name": "review-diff",
+          "description": "Reads a diff and reports what would break.",
+          "frontmatter": { "allowed-tools": ["Read", "Grep", "Glob", "Bash"], "model": "sonnet" },
+          "body": "## Review a diff\n\nRead the whole diff before commenting. Then, for each changed function:\n\n1. Find every caller with `Grep`.\n2. Name the input that breaks it, or say that you found none.\n3. Give the file, the line and the smallest fix.\n\nLeave style to the linter."
+        },
+        {
+          "name": "security-pass",
+          "description": "Checks for injection, secrets and missing auth.",
+          "frontmatter": { "allowed-tools": ["Read", "Grep"], "model": "sonnet" },
+          "body": "Start from every place where outside input enters the changed code. Follow it to where it is used, and report any step that trusts it unchecked."
+        },
+        {
+          "name": "summarize-findings",
+          "description": "Merges findings into one comment.",
+          "frontmatter": { "allowed-tools": ["Read", "Write"], "model": "sonnet" },
+          "body": "Merge duplicates, order by severity, and write one comment to `.review/summary.md`."
+        }
+      ],
+      "agents": [
+        {
+          "name": "correctness-reviewer",
+          "description": "Traces changed code paths.",
+          "frontmatter": { "tools": "Read, Grep, Glob", "model": "sonnet" },
+          "body": "You review correctness only. Trace each changed path from entry to return."
+        },
+        {
+          "name": "security-reviewer",
+          "description": "Follows untrusted input.",
+          "frontmatter": { "tools": "Read, Grep, Glob", "model": "sonnet" },
+          "body": "You review security only. Use the `security-pass` skill."
+        },
+        {
+          "name": "test-reviewer",
+          "description": "Finds behaviour without a test.",
+          "frontmatter": { "tools": "Read, Grep, Bash", "model": "sonnet" },
+          "body": "You review tests only. Run the suite, then list changed behaviour that no test covers."
+        }
+      ],
+      "commands": [
+        {
+          "name": "review-pr",
+          "description": "Reviews a pull request.",
+          "frontmatter": { "argument-hint": "<pr-number>", "allowed-tools": "Read, Grep, Bash", "model": "sonnet" },
+          "body": "Fetch the pull request, run the three reviewers side by side, then call `summarize-findings`."
+        },
+        {
+          "name": "review-staged",
+          "description": "Reviews staged changes.",
+          "frontmatter": { "argument-hint": "[path]", "allowed-tools": "Read, Grep, Bash", "model": "sonnet" },
+          "body": "Run the same review on the output of `git diff --staged`."
+        }
+      ],
+      "hooks": {
+        "present": true,
+        "summary": ["PreToolUse", "PostToolUse", "Stop"],
+        "raw": {
+          "hooks": {
+            "PreToolUse": [{ "matcher": "Bash", "hooks": [{ "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/block-force-push.sh" }] }],
+            "PostToolUse": [{ "matcher": "Edit|Write", "hooks": [{ "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/mark-stale.sh" }] }],
+            "Stop": [{ "hooks": [{ "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/check-summary.sh" }] }]
+          }
+        }
+      },
+      "stats": { "skillsCount": 3, "agentsCount": 3, "commandsCount": 2, "hooksCount": 3 }
+    },
+    {
+      "name": "secret-sentry",
+      "displayName": "Secret Sentry",
+      "version": "1.0.0",
+      "description": "Stops commits and file writes that contain keys, tokens or passwords.",
+      "license": "MIT",
+      "author": { "name": "vpmoon" },
+      "keywords": ["security", "secrets", "hooks"],
+      "readme": "# secret-sentry\n\nStops commits and file writes that would leak a secret.\n",
+      "changelog": "## [1.0.0] - 2026-09-14\n- First release.\n",
+      "skills": [],
+      "agents": [],
+      "commands": [
+        { "name": "scan-secrets", "description": "Scans the working tree.", "frontmatter": { "allowed-tools": "Read, Grep", "model": "sonnet" }, "body": "Scan the working tree for keys, tokens and passwords." }
+      ],
+      "hooks": {
+        "present": true,
+        "summary": ["PreToolUse", "PostToolUse"],
+        "raw": {
+          "hooks": {
+            "PreToolUse": [{ "matcher": "Bash", "hooks": [{ "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/block-secret-commit.sh" }] }],
+            "PostToolUse": [{ "matcher": "Edit|Write", "hooks": [{ "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/scan-write.sh" }] }]
+          }
+        }
+      },
+      "stats": { "skillsCount": 0, "agentsCount": 0, "commandsCount": 1, "hooksCount": 2 }
+    },
+    {
+      "name": "test-gap-finder",
+      "displayName": "Test Gap Finder",
+      "version": "0.6.2",
+      "description": "Lists untested branches in the files you changed and drafts the missing tests.",
+      "license": "MIT",
+      "author": { "name": "vpmoon" },
+      "keywords": ["testing", "coverage", "typescript"],
+      "readme": "# test-gap-finder\n\nLists untested branches and drafts the missing cases.\n",
+      "changelog": "## [0.6.2] - 2026-11-11\n- Faster branch mapping.\n",
+      "skills": [
+        { "name": "find-gaps", "description": "Maps changed branches to tests.", "frontmatter": { "allowed-tools": ["Read", "Grep"], "model": "sonnet" }, "body": "Map changed branches to the tests that cover them." },
+        { "name": "draft-tests", "description": "Writes the missing cases.", "frontmatter": { "allowed-tools": ["Read", "Write"], "model": "sonnet" }, "body": "Draft the missing test cases." }
+      ],
+      "agents": [
+        { "name": "test-writer", "description": "Writes and runs tests.", "frontmatter": { "tools": "Read, Write, Bash", "model": "sonnet" }, "body": "Write and run tests for the identified gaps." }
+      ],
+      "commands": [
+        { "name": "test-gaps", "description": "Reports gaps.", "frontmatter": { "allowed-tools": "Read, Grep, Bash", "model": "sonnet" }, "body": "Report the gaps for the changed files." }
+      ],
+      "hooks": { "present": false },
+      "stats": { "skillsCount": 2, "agentsCount": 1, "commandsCount": 1, "hooksCount": 0 }
+    },
+    {
+      "name": "type-tightener",
+      "displayName": "Type Tightener",
+      "version": "1.0.1",
+      "description": "Replaces any and unsafe casts in TypeScript with real types, one file at a time.",
+      "license": "MIT",
+      "author": { "name": "vpmoon" },
+      "keywords": ["typescript", "types", "refactoring"],
+      "readme": "# type-tightener\n\nReplaces `any` and unsafe casts one file at a time.\n",
+      "changelog": "## [1.0.1] - 2026-10-07\n- Keeps inferred narrow types where possible.\n",
+      "skills": [
+        { "name": "infer-types", "description": "Works out a real type from how a value is used.", "frontmatter": { "allowed-tools": ["Read", "Grep"], "model": "sonnet" }, "body": "Walk usages and infer a concrete type." }
+      ],
+      "agents": [],
+      "commands": [
+        { "name": "tighten", "description": "Tightens one file.", "frontmatter": { "argument-hint": "<file>", "allowed-tools": "Read, Edit", "model": "sonnet" }, "body": "Tighten the types in one file." }
+      ],
+      "hooks": { "present": false },
+      "stats": { "skillsCount": 1, "agentsCount": 0, "commandsCount": 1, "hooksCount": 0 }
+    }
+  ]
+}

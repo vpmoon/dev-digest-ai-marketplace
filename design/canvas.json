@@ -1,0 +1,98 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-26T21:12:00Z"
+ },
+ "title": "dev-digest-ai-marketplace UI",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1360,
+   "h": 1500,
+   "title": "Landing + search",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Search.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1360,
+   "h": 920,
+   "title": "Search results: “commit”",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Plugin.dc.html": {
+   "x": 2880,
+   "y": 0,
+   "w": 1360,
+   "h": 4600,
+   "title": "Plugin detail",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PhoneMain.dc.html": {
+   "x": 4320,
+   "y": 0,
+   "w": 390,
+   "h": 1210,
+   "title": "Phone: search results",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PhonePlugin.dc.html": {
+   "x": 4790,
+   "y": 0,
+   "w": 390,
+   "h": 5440,
+   "title": "Phone: plugin detail",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "NoResults.dc.html": {
+   "x": 0,
+   "y": 1620,
+   "w": 1360,
+   "h": 860,
+   "title": "No results",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Empty.dc.html": {
+   "x": 1440,
+   "y": 1620,
+   "w": 1360,
+   "h": 860,
+   "title": "Empty marketplace",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "NotFound.dc.html": {
+   "x": 0,
+   "y": 2600,
+   "w": 1360,
+   "h": 680,
+   "title": "Plugin not found",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Search.dc.html",
+  "Plugin.dc.html",
+  "PhoneMain.dc.html",
+  "PhonePlugin.dc.html",
+  "NoResults.dc.html",
+  "Empty.dc.html",
+  "NotFound.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}
