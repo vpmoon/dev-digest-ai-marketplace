@@ -13,7 +13,7 @@ No dependencies — this plugin is a leaf and safe to install standalone.
 
 ## What's inside
 
-17 skills, grouped by concern:
+18 skills, grouped by concern:
 
 ### React
 
@@ -61,6 +61,7 @@ No dependencies — this plugin is a leaf and safe to install standalone.
 | [`typescript-expert`](./skills/typescript-expert/SKILL.md) | Type-level programming, strict mode, monorepo management, migration. |
 | [`security`](./skills/security/SKILL.md) | OWASP Top 10:2025 security patterns (React, Express, MongoDB, JWT). |
 | [`mermaid-diagram`](./skills/mermaid-diagram/SKILL.md) | Create Mermaid diagrams (flowcharts, sequences, ER, state machines). |
+| [`commit-message-conventions`](./skills/commit-message-conventions/SKILL.md) | Conventional Commits 1.0 reference + anti-pattern checker. |
 
 ## Quick start
 
