@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useIndex } from '../data/IndexContext';
 import type { Artifact, Plugin } from '../data/types';
@@ -10,7 +11,7 @@ import { installCommand, marketplaceCommand, repoUrl } from '../data/install';
 import { t } from '../i18n';
 
 export default function PluginPage() {
-  const { name } = useParams<{ name: string }>();
+  const { name, section } = useParams<{ name: string; section?: string }>();
   const state = useIndex();
 
   if (state.status === 'loading') return <Loading />;
@@ -25,7 +26,7 @@ export default function PluginPage() {
   const plugin = state.index.plugins.find((p) => p.name === name);
   if (!plugin) return <NotFoundPage pluginName={name} />;
 
-  return <PluginDetail plugin={plugin} />;
+  return <PluginDetail plugin={plugin} section={section} />;
 }
 
 function Loading() {
@@ -44,8 +45,19 @@ const pageStyle: React.CSSProperties = {
   flex: 1,
 };
 
-function PluginDetail({ plugin }: { plugin: Plugin }) {
+function PluginDetail({ plugin, section }: { plugin: Plugin; section?: string }) {
   const sections = buildSections(plugin);
+  const validIds = sections.map((s) => s.id);
+
+  useEffect(() => {
+    if (!section || !validIds.includes(section)) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+    const el = document.getElementById(section);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [section, plugin.name, validIds.join(',')]);
 
   return (
     <main style={pageStyle}>
@@ -95,7 +107,7 @@ function PluginDetail({ plugin }: { plugin: Plugin }) {
         <StatBar plugin={plugin} />
       </div>
       <div className="pl-grid">
-        <Sidebar sections={sections} />
+        <Sidebar sections={sections} pluginName={plugin.name} activeId={section} />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 60, minWidth: 0 }}>
           {sections.map((section) => (
             <section key={section.id} style={{ display: 'flex', flexDirection: 'column', gap: 18, minWidth: 0 }}>
@@ -266,7 +278,15 @@ function SectionHeading({ section }: { section: Section }) {
   );
 }
 
-function Sidebar({ sections }: { sections: Section[] }) {
+function Sidebar({
+  sections,
+  pluginName,
+  activeId,
+}: {
+  sections: Section[];
+  pluginName: string;
+  activeId?: string;
+}) {
   return (
     <nav className="pl-side" aria-label={t.pluginPage.onThisPage}>
       <p style={{ margin: '0 0 8px', padding: '0 12px', fontSize: 14, color: '#a3adba' }}>{t.pluginPage.onThisPage}</p>
@@ -279,28 +299,34 @@ function Sidebar({ sections }: { sections: Section[] }) {
           flexDirection: 'column',
         }}
       >
-        {sections.map((s) => (
-          <li key={s.id}>
-            <a
-              className="pl-nav"
-              href={`#${s.id}`}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 10,
-                minHeight: 44,
-                padding: '0 12px',
-                borderRadius: 6,
-                textDecoration: 'none',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              <span>{s.label}</span>
-              <span style={{ color: '#a3adba', fontSize: 14 }}>{s.count ?? ''}</span>
-            </a>
-          </li>
-        ))}
+        {sections.map((s) => {
+          const isActive = s.id === activeId;
+          return (
+            <li key={s.id}>
+              <Link
+                className="pl-nav"
+                to={`/plugin/${pluginName}/${s.id}`}
+                aria-current={isActive ? 'location' : undefined}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 10,
+                  minHeight: 44,
+                  padding: '0 12px',
+                  borderRadius: 6,
+                  textDecoration: 'none',
+                  whiteSpace: 'nowrap',
+                  background: isActive ? '#1c222c' : undefined,
+                  color: isActive ? '#ffd84d' : undefined,
+                }}
+              >
+                <span>{s.label}</span>
+                <span style={{ color: '#a3adba', fontSize: 14 }}>{s.count ?? ''}</span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

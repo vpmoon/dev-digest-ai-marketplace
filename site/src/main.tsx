@@ -16,6 +16,7 @@ createRoot(document.getElementById('root')!).render(
           <Route element={<App />}>
             <Route index element={<MainPage />} />
             <Route path="plugin/:name" element={<PluginPage />} />
+            <Route path="plugin/:name/:section" element={<PluginPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
