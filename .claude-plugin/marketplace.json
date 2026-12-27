@@ -3,6 +3,7 @@
   "owner": {
     "name": "vpmoon"
   },
+  "description": "A curated Claude Code plugin marketplace for developers.",
   "plugins": [
     {
       "name": "engineering-paved-path",
