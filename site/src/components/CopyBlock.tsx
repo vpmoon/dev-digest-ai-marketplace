@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { copyToClipboard } from '../data/install';
 import { useToast } from './Toast';
+import { t } from '../i18n';
 
 type Props = {
   command: string;
@@ -13,7 +14,7 @@ export default function CopyBlock({ command, variant = 'secondary' }: Props) {
 
   const onCopy = () => {
     copyToClipboard(command);
-    toast.show('Copied!');
+    toast.show(t.common.copied);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2000);
   };
@@ -56,7 +57,7 @@ export default function CopyBlock({ command, variant = 'secondary' }: Props) {
         type="button"
         className={isPrimary ? 'pl-pri' : 'mk-btn'}
         onClick={onCopy}
-        aria-label={`Copy command: ${command}`}
+        aria-label={t.copyBlock.aria.copyCommand(command)}
         style={{
           flex: 'none',
           minWidth: 92,
@@ -69,7 +70,7 @@ export default function CopyBlock({ command, variant = 'secondary' }: Props) {
           color: isPrimary ? '#14171c' : '#e9ecf0',
         }}
       >
-        {copied ? 'Copied!' : 'Copy'}
+        {copied ? t.common.copied : t.common.copy}
       </button>
     </div>
   );

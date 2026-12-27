@@ -5,6 +5,7 @@ import { useToast } from './Toast';
 import Highlight from './Highlight';
 import { ArrowUpRight } from './Icons';
 import { useState } from 'react';
+import { t } from '../i18n';
 
 type Props = {
   plugin: Plugin;
@@ -20,17 +21,13 @@ const KIND_CLASS: Record<string, string> = {
 };
 
 function countsLine(p: Plugin): string {
-  const parts: string[] = [];
-  const pairs: Array<[number, string]> = [
-    [p.stats.skillsCount, 'skill'],
-    [p.stats.agentsCount, 'agent'],
-    [p.stats.commandsCount, 'command'],
-    [p.stats.hooksCount, 'hook'],
-  ];
-  for (const [count, singular] of pairs) {
-    if (count > 0) parts.push(`${count} ${singular}${count > 1 ? 's' : ''}`);
-  }
-  return parts.join(' · ');
+  const labels = t.pluginPage.stats.labels;
+  return t.pluginPage.stats.sentence([
+    { count: p.stats.skillsCount, label: labels.skill },
+    { count: p.stats.agentsCount, label: labels.agent },
+    { count: p.stats.commandsCount, label: labels.command },
+    { count: p.stats.hooksCount, label: labels.hook },
+  ]);
 }
 
 function glyphs(p: Plugin): Array<{ cls: string }> {
@@ -55,7 +52,7 @@ export default function PluginCard({ plugin, matchedWords, via }: Props) {
     e.preventDefault();
     e.stopPropagation();
     copyToClipboard(installCommand(plugin.name));
-    toast.show('Copied!');
+    toast.show(t.common.copied);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2000);
   };
@@ -129,7 +126,7 @@ export default function PluginCard({ plugin, matchedWords, via }: Props) {
             color: '#d3d8df',
           }}
         >
-          Found in {via.kind}{' '}
+          {t.pluginCard.foundInPrefix} {via.kind}{' '}
           <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13 }}>{via.name}</span>
         </p>
       ) : null}
@@ -165,7 +162,7 @@ export default function PluginCard({ plugin, matchedWords, via }: Props) {
           type="button"
           className="mk-btn"
           onClick={handleCopy}
-          aria-label={`Copy install command for ${plugin.name}`}
+          aria-label={t.pluginCard.aria.copyInstall(plugin.name)}
           style={{
             position: 'relative',
             zIndex: 1,
@@ -179,7 +176,7 @@ export default function PluginCard({ plugin, matchedWords, via }: Props) {
             font: "600 14px 'Schibsted Grotesk', system-ui, sans-serif",
           }}
         >
-          {copied ? 'Copied!' : 'Copy install'}
+          {copied ? t.common.copied : t.pluginCard.copyInstall}
         </button>
         <a
           className="mk-btn"
@@ -187,7 +184,7 @@ export default function PluginCard({ plugin, matchedWords, via }: Props) {
           target="_blank"
           rel="noopener"
           onClick={(e) => e.stopPropagation()}
-          aria-label={`Open ${plugin.name} on GitHub`}
+          aria-label={t.pluginCard.aria.openGithub(plugin.name)}
           style={{
             position: 'relative',
             zIndex: 1,

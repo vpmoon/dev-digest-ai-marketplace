@@ -1,3 +1,5 @@
+import { t } from '../i18n';
+
 export default function Footer() {
   return (
     <footer style={{ borderTop: '1px solid #262d38' }}>
@@ -14,16 +16,16 @@ export default function Footer() {
           color: '#a3adba',
         }}
       >
-        <span>MIT license</span>
+        <span>{t.brand.license}</span>
         <a
           href="https://github.com/vpmoon/dev-digest-ai-marketplace"
           target="_blank"
           rel="noopener"
           style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44 }}
         >
-          Repository
+          {t.brand.repository}
         </a>
-        <span>Spec v1</span>
+        <span>{t.brand.specVersion}</span>
       </div>
     </footer>
   );

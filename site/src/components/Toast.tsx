@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { t } from '../i18n';
 
 type ToastCtx = { show: (message?: string) => void };
 
@@ -8,7 +9,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const [message, setMessage] = useState<string | null>(null);
   const timer = useRef<number | null>(null);
 
-  const show = useCallback((m: string = 'Copied!') => {
+  const show = useCallback((m: string = t.common.copied) => {
     setMessage(m);
     if (timer.current) window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setMessage(null), 2000);

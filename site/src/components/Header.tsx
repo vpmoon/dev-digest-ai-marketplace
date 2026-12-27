@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Logo } from './Icons';
+import { t } from '../i18n';
 
 export default function Header() {
   return (
@@ -30,7 +31,7 @@ export default function Header() {
           }}
         >
           <Logo />
-          <span>dev-digest-ai-marketplace</span>
+          <span>{t.brand.name}</span>
         </Link>
         <a
           href="https://github.com/vpmoon/dev-digest-ai-marketplace"
@@ -45,7 +46,7 @@ export default function Header() {
             textDecoration: 'none',
           }}
         >
-          GitHub <ArrowUpRight />
+          {t.brand.github} <ArrowUpRight />
         </a>
       </div>
     </header>

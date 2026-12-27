@@ -5,6 +5,7 @@ import { useIndex } from '../data/IndexContext';
 import type { Plugin } from '../data/types';
 import { SearchIcon } from '../components/Icons';
 import PluginCard from '../components/PluginCard';
+import { t } from '../i18n';
 
 type Hit = {
   plugin: Plugin;
@@ -115,14 +116,14 @@ export default function MainPage() {
   }, [fuse, plugins, trimmed, words]);
 
   const status = trimmed
-    ? `${hits.length} of ${plugins.length} plugin${plugins.length === 1 ? '' : 's'}${lastUpdated ? ` · last updated ${lastUpdated}` : ''}`
-    : `${plugins.length} plugin${plugins.length === 1 ? '' : 's'}${lastUpdated ? ` · last updated ${lastUpdated}` : ''}`;
+    ? t.mainPage.status.filtered(hits.length, plugins.length, lastUpdated || undefined)
+    : t.mainPage.status.all(plugins.length, lastUpdated || undefined);
 
   if (state.status === 'loading') {
-    return <Main status="Loading…" />;
+    return <Main status={t.common.loading} />;
   }
   if (state.status === 'error') {
-    return <Main status={`Could not load the index (${state.message}).`} />;
+    return <Main status={t.mainPage.indexError(state.message)} />;
   }
 
   const isEmpty = plugins.length === 0;
@@ -176,7 +177,7 @@ function Main({ status, children }: { status?: string; children?: React.ReactNod
                 textWrap: 'balance' as 'balance',
               }}
             >
-              Find a Claude Code plugin. See everything it does before you install.
+              {t.mainPage.headline}
             </h1>
             {status ? <p style={{ margin: 0, color: '#a3adba' }}>{status}</p> : null}
           </>
@@ -200,7 +201,7 @@ function Search({ query, onChange, onClear }: { query: string; onChange: (q: str
           textWrap: 'balance' as 'balance',
         }}
       >
-        Find a Claude Code plugin. See everything it does before you install.
+        {t.mainPage.headline}
       </h1>
       <div
         className="mk-field"
@@ -221,7 +222,7 @@ function Search({ query, onChange, onClear }: { query: string; onChange: (q: str
           htmlFor="mk-q"
           style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)' }}
         >
-          Search plugins, skills, agents and commands
+          {t.mainPage.search.label}
         </label>
         <input
           id="mk-q"
@@ -231,7 +232,7 @@ function Search({ query, onChange, onClear }: { query: string; onChange: (q: str
           autoFocus
           value={query}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="Search plugins, skills, agents, commands"
+          placeholder={t.mainPage.search.placeholder}
           style={{
             flex: 1,
             minWidth: 0,
@@ -260,7 +261,7 @@ function Search({ query, onChange, onClear }: { query: string; onChange: (q: str
               font: "500 15px 'Schibsted Grotesk', system-ui, sans-serif",
             }}
           >
-            Clear
+            {t.mainPage.search.clear}
           </button>
         ) : null}
       </div>
@@ -289,10 +290,10 @@ function NoResults({ query, onClear }: { query: string; onClear: () => void }) {
           overflowWrap: 'anywhere',
         }}
       >
-        No plugins match “{query}”.
+        {t.mainPage.noResults.heading(query)}
       </h2>
       <p style={{ margin: 0, maxWidth: 560, color: '#d3d8df' }}>
-        Request one by opening an issue. The contributing guide explains what to include.
+        {t.mainPage.noResults.body}
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, paddingTop: 8 }}>
         <a
@@ -311,7 +312,7 @@ function NoResults({ query, onClear }: { query: string; onClear: () => void }) {
             textDecoration: 'none',
           }}
         >
-          Request a plugin
+          {t.mainPage.noResults.requestPlugin}
         </a>
         <button
           type="button"
@@ -327,7 +328,7 @@ function NoResults({ query, onClear }: { query: string; onClear: () => void }) {
             font: "600 16px 'Schibsted Grotesk', system-ui, sans-serif",
           }}
         >
-          Show all plugins
+          {t.mainPage.noResults.showAll}
         </button>
       </div>
     </div>
@@ -364,11 +365,11 @@ function EmptyMarketplace() {
             textWrap: 'balance' as 'balance',
           }}
         >
-          The marketplace is empty — be the first to contribute!
+          {t.mainPage.empty.heading}
         </h1>
         <p style={{ margin: 0, maxWidth: 480, fontSize: 18, color: '#d3d8df' }}>
-          Add a plugin folder, register it in{' '}
-          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 16 }}>marketplace.json</span>, and it shows up here after the next build.
+          {t.mainPage.empty.body}{' '}
+          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 16 }}>{t.mainPage.empty.file}</span>{t.mainPage.empty.bodyAfterFile}
         </p>
         <Link
           to="/"
@@ -393,7 +394,7 @@ function EmptyMarketplace() {
             textDecoration: 'none',
           }}
         >
-          Read the contributing guide
+          {t.mainPage.empty.readGuide}
         </Link>
       </div>
       <div
@@ -418,22 +419,22 @@ function EmptyMarketplace() {
             fontFamily: "'JetBrains Mono', monospace",
           }}
         >
-          <span style={{ fontWeight: 700, fontSize: 17 }}>your-plugin-name</span>
-          <span style={{ fontSize: 13, lineHeight: '26px', color: '#a3adba' }}>v1.0.0</span>
+          <span style={{ fontWeight: 700, fontSize: 17 }}>{t.mainPage.empty.sample.name}</span>
+          <span style={{ fontSize: 13, lineHeight: '26px', color: '#a3adba' }}>{t.mainPage.empty.sample.version}</span>
         </div>
-        <span style={{ color: '#a3adba' }}>Short description from plugin.json</span>
+        <span style={{ color: '#a3adba' }}>{t.mainPage.empty.sample.description}</span>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 20px', fontSize: 14, color: '#b4bdc9' }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span className="g" /> skills
+            <span className="g" /> {t.mainPage.empty.sample.skills}
           </span>
           <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span className="g g-a" /> agents
+            <span className="g g-a" /> {t.mainPage.empty.sample.agents}
           </span>
           <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span className="g g-c" /> commands
+            <span className="g g-c" /> {t.mainPage.empty.sample.commands}
           </span>
           <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span className="g g-h" /> hooks
+            <span className="g g-h" /> {t.mainPage.empty.sample.hooks}
           </span>
         </div>
       </div>

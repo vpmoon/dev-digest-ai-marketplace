@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "lint": "ts-node src/index.ts .."
+    "lint": "ts-node src/index.ts ..",
+    "build-index": "ts-node src/build-index.ts .."
   },
   "devDependencies": {
     "@types/node": "^20.0.0",

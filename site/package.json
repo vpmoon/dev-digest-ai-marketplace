@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "build:index": "cd ../scripts && npm run build-index",
+    "prebuild": "npm run build:index",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },

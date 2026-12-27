@@ -7,6 +7,7 @@ import ArtifactAccordion from '../components/ArtifactAccordion';
 import Markdown from '../components/Markdown';
 import NotFoundPage from './NotFoundPage';
 import { installCommand, marketplaceCommand, repoUrl } from '../data/install';
+import { t } from '../i18n';
 
 export default function PluginPage() {
   const { name } = useParams<{ name: string }>();
@@ -16,7 +17,7 @@ export default function PluginPage() {
   if (state.status === 'error') {
     return (
       <main style={pageStyle}>
-        <p style={{ color: '#d3d8df' }}>Could not load the index ({state.message}).</p>
+        <p style={{ color: '#d3d8df' }}>{t.pluginPage.indexError(state.message)}</p>
       </main>
     );
   }
@@ -30,7 +31,7 @@ export default function PluginPage() {
 function Loading() {
   return (
     <main style={pageStyle}>
-      <p style={{ color: '#a3adba' }}>Loading…</p>
+      <p style={{ color: '#a3adba' }}>{t.common.loading}</p>
     </main>
   );
 }
@@ -60,7 +61,7 @@ function PluginDetail({ plugin }: { plugin: Plugin }) {
         }}
       >
         <ArrowLeft />
-        All plugins
+        {t.pluginPage.allPlugins}
       </Link>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14, padding: '20px 0 48px' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '8px 18px' }}>
@@ -109,20 +110,18 @@ function PluginDetail({ plugin }: { plugin: Plugin }) {
 }
 
 function StatBar({ plugin }: { plugin: Plugin }) {
+  const labels = t.pluginPage.stats.labels;
   const parts: Array<{ count: number; cls: string; label: string }> = [
-    { count: plugin.stats.skillsCount, cls: 'g', label: 'skill' },
-    { count: plugin.stats.agentsCount, cls: 'g g-a', label: 'agent' },
-    { count: plugin.stats.commandsCount, cls: 'g g-c', label: 'command' },
-    { count: plugin.stats.hooksCount, cls: 'g g-h', label: 'hook' },
+    { count: plugin.stats.skillsCount, cls: 'g', label: labels.skill },
+    { count: plugin.stats.agentsCount, cls: 'g g-a', label: labels.agent },
+    { count: plugin.stats.commandsCount, cls: 'g g-c', label: labels.command },
+    { count: plugin.stats.hooksCount, cls: 'g g-h', label: labels.hook },
   ];
   const glyphs: string[] = [];
   parts.forEach(({ count, cls }) => {
     for (let i = 0; i < count; i++) glyphs.push(cls);
   });
-  const sentence = parts
-    .filter((p) => p.count > 0)
-    .map((p) => `${p.count} ${p.label}${p.count > 1 ? 's' : ''}`)
-    .join(' · ');
+  const sentence = t.pluginPage.stats.sentence(parts.map((p) => ({ count: p.count, label: p.label })));
   if (!sentence) return null;
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px 16px', paddingTop: 4 }}>
@@ -149,20 +148,20 @@ function buildSections(plugin: Plugin): Section[] {
 
   sections.push({
     id: 'overview',
-    label: 'Overview',
+    label: t.pluginPage.sections.overview,
     render: () => <OverviewTable plugin={plugin} />,
   });
 
   sections.push({
     id: 'install',
-    label: 'Install',
+    label: t.pluginPage.sections.install,
     render: () => <InstallBlock plugin={plugin} />,
   });
 
   if (plugin.readme?.trim()) {
     sections.push({
       id: 'readme',
-      label: 'README',
+      label: t.pluginPage.sections.readme,
       render: () => <Markdown source={plugin.readme} className="prose" />,
     });
   }
@@ -170,7 +169,7 @@ function buildSections(plugin: Plugin): Section[] {
   if (plugin.skills.length) {
     sections.push({
       id: 'skills',
-      label: 'Skills',
+      label: t.pluginPage.sections.skills,
       count: plugin.skills.length,
       glyph: 'g',
       render: () => (
@@ -188,7 +187,7 @@ function buildSections(plugin: Plugin): Section[] {
   if (plugin.agents.length) {
     sections.push({
       id: 'agents',
-      label: 'Agents',
+      label: t.pluginPage.sections.agents,
       count: plugin.agents.length,
       glyph: 'g g-a',
       render: () => (
@@ -206,7 +205,7 @@ function buildSections(plugin: Plugin): Section[] {
   if (plugin.commands.length) {
     sections.push({
       id: 'commands',
-      label: 'Commands',
+      label: t.pluginPage.sections.commands,
       count: plugin.commands.length,
       glyph: 'g g-c',
       render: () => (
@@ -226,7 +225,7 @@ function buildSections(plugin: Plugin): Section[] {
   if (plugin.hooks.present) {
     sections.push({
       id: 'hooks',
-      label: 'Hooks',
+      label: t.pluginPage.sections.hooks,
       count: plugin.stats.hooksCount || plugin.hooks.summary?.length || 0,
       glyph: 'g g-h',
       render: () => <HooksBlock plugin={plugin} />,
@@ -236,7 +235,7 @@ function buildSections(plugin: Plugin): Section[] {
   if (plugin.changelog?.trim()) {
     sections.push({
       id: 'changelog',
-      label: 'Changelog',
+      label: t.pluginPage.sections.changelog,
       render: () => <ChangelogBlock plugin={plugin} />,
     });
   }
@@ -269,8 +268,8 @@ function SectionHeading({ section }: { section: Section }) {
 
 function Sidebar({ sections }: { sections: Section[] }) {
   return (
-    <nav className="pl-side" aria-label="On this page">
-      <p style={{ margin: '0 0 8px', padding: '0 12px', fontSize: 14, color: '#a3adba' }}>On this page</p>
+    <nav className="pl-side" aria-label={t.pluginPage.onThisPage}>
+      <p style={{ margin: '0 0 8px', padding: '0 12px', fontSize: 14, color: '#a3adba' }}>{t.pluginPage.onThisPage}</p>
       <ul
         style={{
           margin: 0,
@@ -308,14 +307,15 @@ function Sidebar({ sections }: { sections: Section[] }) {
 }
 
 function OverviewTable({ plugin }: { plugin: Plugin }) {
+  const k = t.pluginPage.overview.keys;
   const rows: Array<[string, React.ReactNode]> = [
-    ['name', plugin.name],
-    ...(plugin.displayName ? ([['displayName', plugin.displayName]] as Array<[string, React.ReactNode]>) : []),
-    ['version', plugin.version],
-    ['license', plugin.license],
-    ['author', plugin.author.name],
+    [k.name, plugin.name],
+    ...(plugin.displayName ? ([[k.displayName, plugin.displayName]] as Array<[string, React.ReactNode]>) : []),
+    [k.version, plugin.version],
+    [k.license, plugin.license],
+    [k.author, plugin.author.name],
     [
-      'keywords',
+      k.keywords,
       <div key="k" style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
         {plugin.keywords.map((k) => (
           <span
@@ -334,7 +334,7 @@ function OverviewTable({ plugin }: { plugin: Plugin }) {
       </div>,
     ],
     [
-      'source',
+      k.source,
       <a
         key="s"
         href={repoUrl(plugin.name)}
@@ -382,9 +382,9 @@ function OverviewTable({ plugin }: { plugin: Plugin }) {
 function InstallBlock({ plugin }: { plugin: Plugin }) {
   return (
     <>
-      <p style={{ margin: 0, color: '#d3d8df' }}>Install the plugin:</p>
+      <p style={{ margin: 0, color: '#d3d8df' }}>{t.pluginPage.install.intro}</p>
       <CopyBlock command={installCommand(plugin.name)} variant="primary" />
-      <p style={{ margin: 0, color: '#d3d8df' }}>First time? Add the marketplace before you install:</p>
+      <p style={{ margin: 0, color: '#d3d8df' }}>{t.pluginPage.install.firstTime}</p>
       <CopyBlock command={marketplaceCommand} />
     </>
   );
@@ -435,9 +435,7 @@ function artifactPath(plugin: Plugin, kind: 'skills' | 'agents' | 'commands', ar
 
 function HooksBlock({ plugin }: { plugin: Plugin }) {
   const summary = plugin.hooks.summary ?? [];
-  const summaryLine = summary.length
-    ? `${summary.length} hook${summary.length > 1 ? 's' : ''}: ${summary.join(', ')}`
-    : '';
+  const summaryLine = summary.length ? t.pluginPage.hooks.summary(summary.length, summary.join(', ')) : '';
   const json = JSON.stringify(plugin.hooks.raw ?? {}, null, 2);
   return (
     <>
@@ -472,7 +470,7 @@ function HooksBlock({ plugin }: { plugin: Plugin }) {
           fontSize: 15,
         }}
       >
-        View on GitHub <ArrowUpRight size={13} />
+        {t.common.viewOnGitHub} <ArrowUpRight size={13} />
       </a>
     </>
   );
@@ -579,7 +577,7 @@ function ChangelogBlock({ plugin }: { plugin: Plugin }) {
               {entry.date ? (
                 <span style={{ fontSize: 14, fontWeight: 400, color: '#a3adba' }}>{entry.date}</span>
               ) : null}
-              {isCurrent ? <span style={{ fontSize: 14, color: '#ffd84d' }}>Current version</span> : null}
+              {isCurrent ? <span style={{ fontSize: 14, color: '#ffd84d' }}>{t.pluginPage.changelog.currentVersion}</span> : null}
             </h3>
             {entry.items.length ? (
               <ul style={{ margin: 0, paddingLeft: 22, display: 'flex', flexDirection: 'column', gap: 4 }}>

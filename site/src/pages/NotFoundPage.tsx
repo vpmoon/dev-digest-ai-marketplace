@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
+import { t } from '../i18n';
 
 export default function NotFoundPage({ pluginName }: { pluginName?: string }) {
   const params = useParams<{ name?: string }>();
@@ -30,7 +31,7 @@ export default function NotFoundPage({ pluginName }: { pluginName?: string }) {
       >
         {name ? (
           <>
-            Plugin{' '}
+            {t.notFoundPage.pluginPrefix}{' '}
             <span
               style={{
                 fontFamily: "'JetBrains Mono', monospace",
@@ -41,13 +42,13 @@ export default function NotFoundPage({ pluginName }: { pluginName?: string }) {
             >
               {name}
             </span>{' '}
-            not found.
+            {t.notFoundPage.pluginSuffix}
           </>
         ) : (
-          'Page not found.'
+          t.notFoundPage.pageNotFound
         )}
       </h1>
-      <p style={{ margin: 0, fontSize: 18, color: '#d3d8df' }}>It may have been removed.</p>
+      <p style={{ margin: 0, fontSize: 18, color: '#d3d8df' }}>{t.notFoundPage.body}</p>
       <Link
         to="/"
         style={{
@@ -63,7 +64,7 @@ export default function NotFoundPage({ pluginName }: { pluginName?: string }) {
           textDecoration: 'none',
         }}
       >
-        Back to search
+        {t.notFoundPage.backToSearch}
       </Link>
     </main>
   );

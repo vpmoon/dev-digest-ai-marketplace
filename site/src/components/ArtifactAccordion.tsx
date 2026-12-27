@@ -2,6 +2,7 @@ import type { Artifact } from '../data/types';
 import { Chevron, WarningIcon, ArrowUpRight } from './Icons';
 import Markdown from './Markdown';
 import { blobUrl } from '../data/install';
+import { t } from '../i18n';
 
 type Props = {
   artifact: Artifact;
@@ -104,7 +105,7 @@ export default function ArtifactAccordion({
                 return (
                   <tr key={key}>
                     <th scope="row" style={{ width: idx === 0 ? '26%' : undefined, ...thStyle }}>
-                      name
+                      {t.artifactAccordion.tableKeys.name}
                     </th>
                     <td style={{ width: idx === 0 ? '74%' : undefined }}>{artifact.name}</td>
                   </tr>
@@ -114,7 +115,7 @@ export default function ArtifactAccordion({
                 return (
                   <tr key={key}>
                     <th scope="row" style={{ width: idx === 0 ? '26%' : undefined, ...thStyle }}>
-                      description
+                      {t.artifactAccordion.tableKeys.description}
                     </th>
                     <td style={{ width: idx === 0 ? '74%' : undefined }}>{artifact.description}</td>
                   </tr>
@@ -133,7 +134,7 @@ export default function ArtifactAccordion({
         </table>
         {tools.length ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <h4 style={{ margin: 0, fontSize: 15 }}>Tools and permissions</h4>
+            <h4 style={{ margin: 0, fontSize: 15 }}>{t.artifactAccordion.toolsAndPermissions}</h4>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               {tools.map((t) => {
                 const isBroad = BROAD_TOOLS.has(t);
@@ -178,7 +179,7 @@ export default function ArtifactAccordion({
               fontSize: 15,
             }}
           >
-            View on GitHub <ArrowUpRight size={13} />
+            {t.common.viewOnGitHub} <ArrowUpRight size={13} />
           </a>
         ) : null}
       </div>

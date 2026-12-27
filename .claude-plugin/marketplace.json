@@ -5,5 +5,30 @@
   },
   "description": "A curated Claude Code plugin marketplace for developers.",
   "homepage": "https://github.com/vpmoon/dev-digest-ai-marketplace",
-  "plugins": []
+  "plugins": [
+    {
+      "name": "engineering-paved-path",
+      "source": "./plugins/engineering-paved-path",
+      "version": "1.0.0",
+      "description": "React, Next.js, Fastify, architecture, testing and security skills."
+    },
+    {
+      "name": "research-tools",
+      "source": "./plugins/research-tools",
+      "version": "1.0.0",
+      "description": "Read-only researcher agent for code and docs lookup."
+    },
+    {
+      "name": "architecture-review",
+      "source": "./plugins/architecture-review",
+      "version": "1.0.0",
+      "description": "Generalized architecture-reviewer agent (onion, ports/adapters, composition-root)."
+    },
+    {
+      "name": "sdd-engineering",
+      "source": "./plugins/sdd-engineering",
+      "version": "1.0.0",
+      "description": "Spec Driven Development pipeline — spec-creator, implementation-planner, implementer, plan-verifier + run-plan + workflow-retro."
+    }
+  ]
 }
