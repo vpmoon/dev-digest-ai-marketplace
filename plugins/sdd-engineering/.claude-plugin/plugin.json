@@ -18,7 +18,12 @@
     "workflow"
   ],
   "skills": ["./skills/"],
-  "agents": ["./agents/"],
+  "agents": [
+    "./agents/spec-creator.md",
+    "./agents/implementation-planner.md",
+    "./agents/implementer.md",
+    "./agents/plan-verifier.md"
+  ],
   "dependencies": [
     "engineering-paved-path@dev-digest-ai-marketplace",
     "research-tools@dev-digest-ai-marketplace",

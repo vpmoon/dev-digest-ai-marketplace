@@ -16,7 +16,7 @@
     "ports-and-adapters",
     "dependency-rule"
   ],
-  "agents": ["./agents/"],
+  "agents": ["./agents/architecture-reviewer.md"],
   "dependencies": [
     "engineering-paved-path@dev-digest-ai-marketplace"
   ]

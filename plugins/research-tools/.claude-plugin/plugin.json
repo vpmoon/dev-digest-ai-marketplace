@@ -15,5 +15,5 @@
     "codebase-search",
     "web-search"
   ],
-  "agents": ["./agents/"]
+  "agents": ["./agents/researcher.md"]
 }
