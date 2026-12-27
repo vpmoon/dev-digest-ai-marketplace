@@ -233,8 +233,10 @@ Opened via hash route `#/plugin/<name>` (see §6.2).
 | `/` or `/#/` | Landing + search |
 | `/#/?q=foo` | Landing with pre-filled query |
 | `/#/plugin/<name>` | Detail view |
-| `/#/plugin/<name>#skills` | Detail view scrolled to section |
+| `/#/plugin/<name>/<section>` | Detail view scrolled to section (e.g. `skills`, `agents`) |
 | anything else | 404 screen with "back to search" |
+
+**Note on sub-anchors under HashRouter:** a URL can only contain one `#`, so classic in-page anchors like `/#/plugin/foo#skills` are invalid. The section is therefore encoded as a route segment. If the segment is not a valid section id for that plugin, the detail page still renders — the scroll effect is just skipped (no 404).
 
 ### 6.3 Data flow
 
