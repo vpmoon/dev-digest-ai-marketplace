@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plugin detail: pr-review-crew</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0e1116;color-scheme:dark}
+.mk a{color:#e9ecf0}.mk a:hover{color:#ffd84d}
+.mk :focus-visible{outline:2px solid #ffd84d;outline-offset:3px}
+.mk h2,.mk h3{scroll-margin-top:24px}
+.mk-btn:hover{border-color:#ffd84d;color:#ffd84d}.pl-pri:hover{background:#ffe58a}
+.pl-nav:hover{background:#1c222c}
+.pl-d summary{list-style:none}.pl-d summary::-webkit-details-marker{display:none}.pl-d summary:hover{background:#1a202a;border-radius:8px}
+.pl-d[open] .pl-chev{transform:rotate(90deg)}
+.pl-t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #2b3340;border-radius:8px;font-size:15px}
+.pl-t th,.pl-t td{text-align:left;vertical-align:top;padding:9px 14px;border-bottom:1px solid #2b3340;overflow-wrap:anywhere}
+.pl-t th{white-space:nowrap}
+.mk pre,.pl-side ul{scrollbar-width:thin;scrollbar-color:#475263 transparent}
+.pl-t tr:last-child th,.pl-t tr:last-child td{border-bottom:0}
+.pl-grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:64px}
+.pl-side{position:sticky;top:24px;align-self:start}
+.g{display:inline-block;width:10px;height:10px;box-sizing:border-box;background:#b4bdc9}
+.g-a{border-radius:50%}.g-c{transform:skewX(-24deg);width:6px;margin:0 2px}.g-h{background:none;border:2px solid #b4bdc9;border-radius:50%}
+@media (max-width:899px){.pl-grid{grid-template-columns:minmax(0,1fr);gap:32px}.pl-side{position:static;min-width:0}.pl-side ul{flex-direction:row!important;overflow-x:auto}}
+</style>
+</helmet>
+<div class="mk" style="min-height: 100vh; display: flex; flex-direction: column; background: #0e1116; color: #e9ecf0; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.5">
+<header style="border-bottom: 1px solid #262d38">
+<div style="max-width: 1240px; box-sizing: border-box; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 14px; text-decoration: none">
+<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#ffd84d"></rect><circle cx="20" cy="6" r="5" fill="#e9ecf0"></circle><path d="M5 25L10 15H7L2 25Z" fill="#e9ecf0"></path><circle cx="20" cy="20" r="4" fill="none" stroke="#e9ecf0" stroke-width="2"></circle></svg>
+<span>dev-digest-ai-marketplace</span></a>
+<a href="https://github.com/vpmoon/dev-digest-ai-marketplace" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 500; text-decoration: none">GitHub <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"></path></svg></a>
+</div>
+</header>
+<main style="width: 100%; max-width: 1240px; box-sizing: border-box; margin: 0 auto; padding: 20px 24px 88px; flex: 1">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; text-decoration: none"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 7H2M6 3L2 7l4 4"></path></svg>All plugins</a>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px 0 48px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px"><h1 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: clamp(28px, 4vw, 44px); line-height: 1.15; letter-spacing: -0.04em">pr-review-crew</h1><span style="font-family: 'JetBrains Mono', monospace; font-size: 16px; color: #b4bdc9">v1.4.0</span><span style="padding: 2px 10px; border: 1px solid #475263; border-radius: 4px; font-size: 14px; color: #d3d8df">MIT</span></div>
+<p style="margin: 0; max-width: 680px; font-size: 19px; color: #d3d8df">Reviews a pull request from three angles: correctness, security and tests.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding-top: 4px"><div aria-hidden="true" style="display: flex; align-items: center; gap: 4px"><span class="g"></span><span class="g"></span><span class="g"></span><span class="g g-a"></span><span class="g g-a"></span><span class="g g-a"></span><span class="g g-c"></span><span class="g g-c"></span><span class="g g-h"></span><span class="g g-h"></span><span class="g g-h"></span></div><span style="font-size: 15px; color: #d3d8df">3 skills · 3 agents · 2 commands · 3 hooks</span></div>
+</div>
+<div class="pl-grid">
+<nav class="pl-side" aria-label="On this page"><p style="margin: 0 0 8px; padding: 0 12px; font-size: 14px; color: #a3adba">On this page</p><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column"><li><a class="pl-nav" href="#overview" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 6px; text-decoration: none; white-space: nowrap"><span>Overview</span><span style="color: #a3adba; font-size: 14px"></span></a></li><li><a class="pl-nav" href="#install" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 6px; text-decoration: none; white-space: nowrap"><span>Install</span><span style="color: #a3adba; font-size: 14px"></span></a></li><li><a class="pl-nav" href="#readme" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 6px; text-decoration: none; white-space: nowrap"><span>README</span><span style="color: #a3adba; font-size: 14px"></span></a></li><li><a class="pl-nav" href="#skills" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 6px; text-decoration: none; white-space: nowrap"><span>Skills</span><span style="color: #a3adba; font-size: 14px">3</span></a></li><li><a class="pl-nav" href="#agents" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 6px; text-decoration: none; white-space: nowrap"><span>Agents</span><span style="color: #a3adba; font-size: 14px">3</span></a></li><li><a class="pl-nav" href="#commands" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 6px; text-decoration: none; white-space: nowrap"><span>Commands</span><span style="color: #a3adba; font-size: 14px">2</span></a></li><li><a class="pl-nav" href="#hooks" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 6px; text-decoration: none; white-space: nowrap"><span>Hooks</span><span style="color: #a3adba; font-size: 14px">3</span></a></li><li><a class="pl-nav" href="#changelog" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 6px; text-decoration: none; white-space: nowrap"><span>Changelog</span><span style="color: #a3adba; font-size: 14px"></span></a></li></ul></nav>
+<div style="display: flex; flex-direction: column; gap: 60px; min-width: 0">
+<section style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<h2 id="overview" style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 26px; line-height: 1.2; letter-spacing: -0.015em">Overview</h2>
+<table class="pl-t"><tbody>
+<tr><th scope="row" style=" width: 26%; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">name</th><td style=" width: 74%;">pr-review-crew</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">displayName</th><td style="">PR Review Crew</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">version</th><td style="">1.4.0</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">license</th><td style="">MIT</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">author</th><td style="">vpmoon</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">keywords</th><td style=""><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 2px 9px; border: 1px solid #39424f; border-radius: 4px; font-size: 13px; color: #b4bdc9">code-review</span><span style="padding: 2px 9px; border: 1px solid #39424f; border-radius: 4px; font-size: 13px; color: #b4bdc9">security</span><span style="padding: 2px 9px; border: 1px solid #39424f; border-radius: 4px; font-size: 13px; color: #b4bdc9">testing</span><span style="padding: 2px 9px; border: 1px solid #39424f; border-radius: 4px; font-size: 13px; color: #b4bdc9">github</span></div></td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">source</th><td style=""><a href="https://github.com/vpmoon/dev-digest-ai-marketplace/tree/main/plugins/pr-review-crew" target="_blank" rel="noopener" style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 14px">plugins/pr-review-crew <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"></path></svg></a></td></tr></tbody></table>
+</section>
+<section style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<h2 id="install" style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 26px; line-height: 1.2; letter-spacing: -0.015em">Install</h2>
+<p style="margin: 0; color: #d3d8df">Install the plugin:</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 12px 12px 12px 18px; background: #090b0f; border: 1px solid #ffd84d; border-radius: 8px">
+<pre tabindex="0" style="flex: 1 1 260px; min-width: 0; margin: 0; padding: 6px 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.6">claude plugin install pr-review-crew@dev-digest-ai-marketplace</pre>
+<button type="button" class="pl-pri" onClick="{{ install }}" aria-label="Copy install command" style="flex: none; min-width: 92px; height: 44px; padding: 0 16px; border-radius: 6px; font: 700 15px 'Schibsted Grotesk', system-ui, sans-serif; cursor: pointer; border: 0; background: #ffd84d; color: #14171c">{{ installText }}</button>
+</div>
+<p style="margin: 0; color: #d3d8df">First time? Add the marketplace before you install:</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 12px 12px 12px 18px; background: #090b0f; border: 1px solid #2b3340; border-radius: 8px">
+<pre tabindex="0" style="flex: 1 1 260px; min-width: 0; margin: 0; padding: 6px 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.6">claude plugin marketplace add vpmoon/dev-digest-ai-marketplace</pre>
+<button type="button" class="mk-btn" onClick="{{ market }}" aria-label="Copy marketplace command" style="flex: none; min-width: 92px; height: 44px; padding: 0 16px; border-radius: 6px; font: 700 15px 'Schibsted Grotesk', system-ui, sans-serif; cursor: pointer; border: 1px solid #475263; background: #1c222c; color: #e9ecf0">{{ marketText }}</button>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<h2 id="readme" style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 26px; line-height: 1.2; letter-spacing: -0.015em">README</h2>
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 700px; font-size: 17px; line-height: 1.6; color: #d3d8df">
+<p style="margin: 0">Three reviewers read the same pull request, each with one job. Their findings are merged into a single comment, so you read one list instead of three.</p>
+<h3 id="readme-usage" style="margin: 14px 0 0; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em">Usage</h3>
+<p style="margin: 0">Review a pull request by number:</p>
+<pre tabindex="0" style="margin: 0; padding: 14px 18px; overflow-x: auto; background: #090b0f; border: 1px solid #2b3340; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.6"><span style="color: #9cc4ff">/review-pr</span> 128</pre>
+<p style="margin: 0">Or review what you have staged, before you push:</p>
+<pre tabindex="0" style="margin: 0; padding: 14px 18px; overflow-x: auto; background: #090b0f; border: 1px solid #2b3340; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.6"><span style="color: #9cc4ff">/review-staged</span> src/</pre>
+<h3 id="readme-requirements" style="margin: 14px 0 0; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em">Requirements</h3>
+<ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px"><li>Git 2.30 or later</li><li>The GitHub CLI, signed in, for <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em; padding: 1px 5px; white-space: nowrap; border-radius: 3px; background: #232a35">/review-pr</code></li></ul>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<h2 id="skills" style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 26px; line-height: 1.2; letter-spacing: -0.015em"><span class="g"></span>Skills<span style="font-size: 16px; font-weight: 400; color: #a3adba">3</span></h2>
+<details class="pl-d" open="{{ open }}" style="background: #141921; border: 1px solid #2b3340; border-radius: 8px">
+<summary style="display: flex; align-items: center; gap: 14px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; cursor: pointer">
+<svg class="pl-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#b4bdc9" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M4 1.5L8.5 6L4 10.5"></path></svg>
+<span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 15px">review-diff</span><span style="color: #b4bdc9; font-size: 15px">Reads a diff and reports what would break.</span></span><span style="flex: none; display: inline-flex; align-items: center; gap: 6px; color: #ffb79c; font-size: 13px"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 1.5L13 12.5H1ZM7 5.5v3.2M7 10.2v1"></path></svg>Bash</span>
+</summary>
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 6px 18px 20px">
+<table class="pl-t"><tbody>
+<tr><th scope="row" style=" width: 26%; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">name</th><td style=" width: 74%;">review-diff</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">description</th><td style="">Reads a diff and reports what would break.</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">allowed-tools</th><td style="">Read, Grep, Glob, Bash</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">model</th><td style="">sonnet</td></tr></tbody></table>
+<div style="display: flex; flex-direction: column; gap: 8px"><h4 style="margin: 0; font-size: 15px">Tools and permissions</h4><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #39424f; color: #d3d8df">Read</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #39424f; color: #d3d8df">Grep</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #39424f; color: #d3d8df">Glob</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #ff9d7a; color: #ffb79c; background: #2b1d1a"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 1.5L13 12.5H1ZM7 5.5v3.2M7 10.2v1"></path></svg>Bash</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; color: #d3d8df"><h4 style="margin: 6px 0 0; font-size: 16px; color: #e9ecf0">Review a diff</h4><p style="margin: 0">Read the whole diff before commenting. Then, for each changed function:</p><ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px"><li>Find every caller with <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em; padding: 1px 5px; white-space: nowrap; border-radius: 3px; background: #232a35">Grep</code>.</li><li>Name the input that breaks it, or say that you found none.</li><li>Give the file, the line and the smallest fix.</li></ol><p style="margin: 0">Leave style to the linter.</p></div>
+<a href="https://github.com/vpmoon/dev-digest-ai-marketplace/blob/main/plugins/pr-review-crew/skills/review-diff/SKILL.md" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; font-size: 15px">View on GitHub <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"></path></svg></a>
+</div>
+</details>
+<details class="pl-d" style="background: #141921; border: 1px solid #2b3340; border-radius: 8px">
+<summary style="display: flex; align-items: center; gap: 14px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; cursor: pointer">
+<svg class="pl-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#b4bdc9" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M4 1.5L8.5 6L4 10.5"></path></svg>
+<span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 15px">security-pass</span><span style="color: #b4bdc9; font-size: 15px">Checks for injection, secrets and missing auth.</span></span>
+</summary>
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 6px 18px 20px">
+<table class="pl-t"><tbody>
+<tr><th scope="row" style=" width: 26%; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">name</th><td style=" width: 74%;">security-pass</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">description</th><td style="">Checks for injection, secrets and missing auth.</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">allowed-tools</th><td style="">Read, Grep</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">model</th><td style="">sonnet</td></tr></tbody></table>
+<div style="display: flex; flex-direction: column; gap: 8px"><h4 style="margin: 0; font-size: 15px">Tools and permissions</h4><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #39424f; color: #d3d8df">Read</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #39424f; color: #d3d8df">Grep</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; color: #d3d8df"><p style="margin: 0">Start from every place where outside input enters the changed code. Follow it to where it is used, and report any step that trusts it unchecked.</p></div>
+<a href="https://github.com/vpmoon/dev-digest-ai-marketplace/blob/main/plugins/pr-review-crew/skills/security-pass/SKILL.md" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; font-size: 15px">View on GitHub <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"></path></svg></a>
+</div>
+</details>
+<details class="pl-d" style="background: #141921; border: 1px solid #2b3340; border-radius: 8px">
+<summary style="display: flex; align-items: center; gap: 14px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; cursor: pointer">
+<svg class="pl-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#b4bdc9" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M4 1.5L8.5 6L4 10.5"></path></svg>
+<span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 15px">summarize-findings</span><span style="color: #b4bdc9; font-size: 15px">Merges findings into one comment.</span></span><span style="flex: none; display: inline-flex; align-items: center; gap: 6px; color: #ffb79c; font-size: 13px"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 1.5L13 12.5H1ZM7 5.5v3.2M7 10.2v1"></path></svg>Write</span>
+</summary>
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 6px 18px 20px">
+<table class="pl-t"><tbody>
+<tr><th scope="row" style=" width: 26%; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">name</th><td style=" width: 74%;">summarize-findings</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">description</th><td style="">Merges findings into one comment.</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">allowed-tools</th><td style="">Read, Write</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">model</th><td style="">sonnet</td></tr></tbody></table>
+<div style="display: flex; flex-direction: column; gap: 8px"><h4 style="margin: 0; font-size: 15px">Tools and permissions</h4><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #39424f; color: #d3d8df">Read</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #ff9d7a; color: #ffb79c; background: #2b1d1a"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 1.5L13 12.5H1ZM7 5.5v3.2M7 10.2v1"></path></svg>Write</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; color: #d3d8df"><p style="margin: 0">Merge duplicates, order by severity, and write one comment to <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em; padding: 1px 5px; white-space: nowrap; border-radius: 3px; background: #232a35">.review/summary.md</code>.</p></div>
+<a href="https://github.com/vpmoon/dev-digest-ai-marketplace/blob/main/plugins/pr-review-crew/skills/summarize-findings/SKILL.md" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; font-size: 15px">View on GitHub <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"></path></svg></a>
+</div>
+</details>
+</section>
+<section style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<h2 id="agents" style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 26px; line-height: 1.2; letter-spacing: -0.015em"><span class="g g-a"></span>Agents<span style="font-size: 16px; font-weight: 400; color: #a3adba">3</span></h2>
+<details class="pl-d" style="background: #141921; border: 1px solid #2b3340; border-radius: 8px">
+<summary style="display: flex; align-items: center; gap: 14px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; cursor: pointer">
+<svg class="pl-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#b4bdc9" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M4 1.5L8.5 6L4 10.5"></path></svg>
+<span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 15px">correctness-reviewer</span><span style="color: #b4bdc9; font-size: 15px">Traces changed code paths.</span></span>
+</summary>
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 6px 18px 20px">
+<table class="pl-t"><tbody>
+<tr><th scope="row" style=" width: 26%; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">name</th><td style=" width: 74%;">correctness-reviewer</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">description</th><td style="">Traces changed code paths.</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">tools</th><td style="">Read, Grep, Glob</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">model</th><td style="">sonnet</td></tr></tbody></table>
+<div style="display: flex; flex-direction: column; gap: 8px"><h4 style="margin: 0; font-size: 15px">Tools and permissions</h4><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #39424f; color: #d3d8df">Read</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #39424f; color: #d3d8df">Grep</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #39424f; color: #d3d8df">Glob</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; color: #d3d8df"><p style="margin: 0">You review correctness only. Trace each changed path from entry to return.</p></div>
+<a href="https://github.com/vpmoon/dev-digest-ai-marketplace/blob/main/plugins/pr-review-crew/agents/correctness-reviewer.md" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; font-size: 15px">View on GitHub <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"></path></svg></a>
+</div>
+</details>
+<details class="pl-d" style="background: #141921; border: 1px solid #2b3340; border-radius: 8px">
+<summary style="display: flex; align-items: center; gap: 14px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; cursor: pointer">
+<svg class="pl-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#b4bdc9" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M4 1.5L8.5 6L4 10.5"></path></svg>
+<span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 15px">security-reviewer</span><span style="color: #b4bdc9; font-size: 15px">Follows untrusted input.</span></span>
+</summary>
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 6px 18px 20px">
+<table class="pl-t"><tbody>
+<tr><th scope="row" style=" width: 26%; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">name</th><td style=" width: 74%;">security-reviewer</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">description</th><td style="">Follows untrusted input.</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">tools</th><td style="">Read, Grep, Glob</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">model</th><td style="">sonnet</td></tr></tbody></table>
+<div style="display: flex; flex-direction: column; gap: 8px"><h4 style="margin: 0; font-size: 15px">Tools and permissions</h4><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #39424f; color: #d3d8df">Read</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #39424f; color: #d3d8df">Grep</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #39424f; color: #d3d8df">Glob</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; color: #d3d8df"><p style="margin: 0">You review security only. Use the <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em; padding: 1px 5px; white-space: nowrap; border-radius: 3px; background: #232a35">security-pass</code> skill.</p></div>
+<a href="https://github.com/vpmoon/dev-digest-ai-marketplace/blob/main/plugins/pr-review-crew/agents/security-reviewer.md" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; font-size: 15px">View on GitHub <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"></path></svg></a>
+</div>
+</details>
+<details class="pl-d" style="background: #141921; border: 1px solid #2b3340; border-radius: 8px">
+<summary style="display: flex; align-items: center; gap: 14px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; cursor: pointer">
+<svg class="pl-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#b4bdc9" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M4 1.5L8.5 6L4 10.5"></path></svg>
+<span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 15px">test-reviewer</span><span style="color: #b4bdc9; font-size: 15px">Finds behaviour without a test.</span></span><span style="flex: none; display: inline-flex; align-items: center; gap: 6px; color: #ffb79c; font-size: 13px"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 1.5L13 12.5H1ZM7 5.5v3.2M7 10.2v1"></path></svg>Bash</span>
+</summary>
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 6px 18px 20px">
+<table class="pl-t"><tbody>
+<tr><th scope="row" style=" width: 26%; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">name</th><td style=" width: 74%;">test-reviewer</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">description</th><td style="">Finds behaviour without a test.</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">tools</th><td style="">Read, Grep, Bash</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">model</th><td style="">sonnet</td></tr></tbody></table>
+<div style="display: flex; flex-direction: column; gap: 8px"><h4 style="margin: 0; font-size: 15px">Tools and permissions</h4><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #39424f; color: #d3d8df">Read</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #39424f; color: #d3d8df">Grep</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #ff9d7a; color: #ffb79c; background: #2b1d1a"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 1.5L13 12.5H1ZM7 5.5v3.2M7 10.2v1"></path></svg>Bash</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; color: #d3d8df"><p style="margin: 0">You review tests only. Run the suite, then list changed behaviour that no test covers.</p></div>
+<a href="https://github.com/vpmoon/dev-digest-ai-marketplace/blob/main/plugins/pr-review-crew/agents/test-reviewer.md" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; font-size: 15px">View on GitHub <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"></path></svg></a>
+</div>
+</details>
+</section>
+<section style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<h2 id="commands" style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 26px; line-height: 1.2; letter-spacing: -0.015em"><span class="g g-c"></span>Commands<span style="font-size: 16px; font-weight: 400; color: #a3adba">2</span></h2>
+<details class="pl-d" style="background: #141921; border: 1px solid #2b3340; border-radius: 8px">
+<summary style="display: flex; align-items: center; gap: 14px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; cursor: pointer">
+<svg class="pl-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#b4bdc9" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M4 1.5L8.5 6L4 10.5"></path></svg>
+<span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 15px">/review-pr</span><span style="color: #b4bdc9; font-size: 15px">Reviews a pull request.</span></span><span style="flex: none; display: inline-flex; align-items: center; gap: 6px; color: #ffb79c; font-size: 13px"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 1.5L13 12.5H1ZM7 5.5v3.2M7 10.2v1"></path></svg>Bash</span>
+</summary>
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 6px 18px 20px">
+<table class="pl-t"><tbody>
+<tr><th scope="row" style=" width: 26%; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">description</th><td style=" width: 74%;">Reviews a pull request.</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">argument-hint</th><td style="">&lt;pr-number&gt;</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">allowed-tools</th><td style="">Read, Grep, Bash</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">model</th><td style="">sonnet</td></tr></tbody></table>
+<div style="display: flex; flex-direction: column; gap: 8px"><h4 style="margin: 0; font-size: 15px">Tools and permissions</h4><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #39424f; color: #d3d8df">Read</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #39424f; color: #d3d8df">Grep</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #ff9d7a; color: #ffb79c; background: #2b1d1a"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 1.5L13 12.5H1ZM7 5.5v3.2M7 10.2v1"></path></svg>Bash</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; color: #d3d8df"><p style="margin: 0">Fetch the pull request, run the three reviewers side by side, then call <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em; padding: 1px 5px; white-space: nowrap; border-radius: 3px; background: #232a35">summarize-findings</code>.</p></div>
+<a href="https://github.com/vpmoon/dev-digest-ai-marketplace/blob/main/plugins/pr-review-crew/commands/review-pr.md" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; font-size: 15px">View on GitHub <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"></path></svg></a>
+</div>
+</details>
+<details class="pl-d" style="background: #141921; border: 1px solid #2b3340; border-radius: 8px">
+<summary style="display: flex; align-items: center; gap: 14px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; cursor: pointer">
+<svg class="pl-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#b4bdc9" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M4 1.5L8.5 6L4 10.5"></path></svg>
+<span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 15px">/review-staged</span><span style="color: #b4bdc9; font-size: 15px">Reviews staged changes.</span></span><span style="flex: none; display: inline-flex; align-items: center; gap: 6px; color: #ffb79c; font-size: 13px"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 1.5L13 12.5H1ZM7 5.5v3.2M7 10.2v1"></path></svg>Bash</span>
+</summary>
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 6px 18px 20px">
+<table class="pl-t"><tbody>
+<tr><th scope="row" style=" width: 26%; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">description</th><td style=" width: 74%;">Reviews staged changes.</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">argument-hint</th><td style="">[path]</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">allowed-tools</th><td style="">Read, Grep, Bash</td></tr>
+<tr><th scope="row" style=" font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: #a3adba">model</th><td style="">sonnet</td></tr></tbody></table>
+<div style="display: flex; flex-direction: column; gap: 8px"><h4 style="margin: 0; font-size: 15px">Tools and permissions</h4><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #39424f; color: #d3d8df">Read</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #39424f; color: #d3d8df">Grep</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #ff9d7a; color: #ffb79c; background: #2b1d1a"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 1.5L13 12.5H1ZM7 5.5v3.2M7 10.2v1"></path></svg>Bash</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; color: #d3d8df"><p style="margin: 0">Run the same review on the output of <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em; padding: 1px 5px; white-space: nowrap; border-radius: 3px; background: #232a35">git diff --staged</code>.</p></div>
+<a href="https://github.com/vpmoon/dev-digest-ai-marketplace/blob/main/plugins/pr-review-crew/commands/review-staged.md" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; font-size: 15px">View on GitHub <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"></path></svg></a>
+</div>
+</details>
+</section>
+<section style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<h2 id="hooks" style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 26px; line-height: 1.2; letter-spacing: -0.015em"><span class="g g-h"></span>Hooks<span style="font-size: 16px; font-weight: 400; color: #a3adba">3</span></h2>
+<p style="margin: 0; color: #d3d8df">3 hooks: PreToolUse, PostToolUse, Stop</p>
+<pre tabindex="0" style="margin: 0; padding: 18px; overflow-x: auto; background: #090b0f; border: 1px solid #2b3340; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.65; color: #b4bdc9">{
+  <span style="color: #9cc4ff">"hooks"</span>: {
+    <span style="color: #9cc4ff">"PreToolUse"</span>: [
+      {
+        <span style="color: #9cc4ff">"matcher"</span>: <span style="color: #d9c98a">"Bash"</span>,
+        <span style="color: #9cc4ff">"hooks"</span>: [
+          {
+            <span style="color: #9cc4ff">"type"</span>: <span style="color: #d9c98a">"command"</span>,
+            <span style="color: #9cc4ff">"command"</span>: <span style="color: #d9c98a">"${CLAUDE_PLUGIN_ROOT}/hooks/block-force-push.sh"</span>
+          }
+        ]
+      }
+    ],
+    <span style="color: #9cc4ff">"PostToolUse"</span>: [
+      {
+        <span style="color: #9cc4ff">"matcher"</span>: <span style="color: #d9c98a">"Edit|Write"</span>,
+        <span style="color: #9cc4ff">"hooks"</span>: [
+          {
+            <span style="color: #9cc4ff">"type"</span>: <span style="color: #d9c98a">"command"</span>,
+            <span style="color: #9cc4ff">"command"</span>: <span style="color: #d9c98a">"${CLAUDE_PLUGIN_ROOT}/hooks/mark-stale.sh"</span>
+          }
+        ]
+      }
+    ],
+    <span style="color: #9cc4ff">"Stop"</span>: [
+      {
+        <span style="color: #9cc4ff">"hooks"</span>: [
+          {
+            <span style="color: #9cc4ff">"type"</span>: <span style="color: #d9c98a">"command"</span>,
+            <span style="color: #9cc4ff">"command"</span>: <span style="color: #d9c98a">"${CLAUDE_PLUGIN_ROOT}/hooks/check-summary.sh"</span>
+          }
+        ]
+      }
+    ]
+  }
+}</pre>
+<a href="https://github.com/vpmoon/dev-digest-ai-marketplace/blob/main/plugins/pr-review-crew/hooks.json" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 44px; font-size: 15px">View on GitHub <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"></path></svg></a>
+</section>
+<section style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<h2 id="changelog" style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 26px; line-height: 1.2; letter-spacing: -0.015em">Changelog</h2>
+<div style="display: flex; flex-direction: column; gap: 26px; max-width: 700px; color: #d3d8df">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; background: #141921; border: 1px solid #ffd84d; border-radius: 8px"><h3 style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: 18px; color: #e9ecf0"><span style="font-family: 'JetBrains Mono', monospace">1.4.0</span><span style="font-size: 14px; font-weight: 400; color: #a3adba">2026-12-18</span><span style="font-size: 14px; color: #ffd84d">Current version</span></h3><ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px"><li>Added the test-reviewer agent</li><li>Added /review-staged</li></ul></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 0 20px"><h3 style="margin: 0; display: flex; align-items: baseline; gap: 14px; font-size: 18px; color: #e9ecf0"><span style="font-family: 'JetBrains Mono', monospace">1.3.0</span><span style="font-size: 14px; font-weight: 400; color: #a3adba">2026-11-30</span></h3><ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px"><li>Findings are now merged into one comment</li></ul></div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<footer style="border-top: 1px solid #262d38">
+<div style="max-width: 1240px; box-sizing: border-box; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 14px; color: #a3adba"><span>MIT license</span><a href="https://github.com/vpmoon/dev-digest-ai-marketplace" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px">Repository</a><span>Spec v1</span></div>
+</footer>
+<div role="status" style="position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 5"><sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><span style="padding: 12px 20px; border-radius: 6px; background: #e9ecf0; color: #14171c; font-weight: 700">Copied!</span></sc-if></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":4600}}'>
+const CMD = { install: 'claude plugin install pr-review-crew@dev-digest-ai-marketplace', market: 'claude plugin marketplace add vpmoon/dev-digest-ai-marketplace' };
+class Component extends DCLogic {
+state = { copied: null };
+componentWillUnmount() { clearTimeout(this.timer); }
+copy(k) {
+try { navigator.clipboard.writeText(CMD[k]).catch(() => {}); } catch (e) {}
+clearTimeout(this.timer);
+this.setState({ copied: k });
+this.timer = setTimeout(() => this.setState({ copied: null }), 2000);
+}
+renderVals() {
+const t = (k) => this.state.copied === k ? 'Copied!' : 'Copy';
+return { open: true, toast: !!this.state.copied, install: () => this.copy('install'), market: () => this.copy('market'), installText: t('install'), marketText: t('market') };
+}
+}
+</script>
+</body>
+</html>

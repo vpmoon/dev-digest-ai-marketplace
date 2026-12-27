@@ -1,0 +1,32 @@
+{
+  "name": "sdd-engineering",
+  "displayName": "SDD Engineering",
+  "version": "1.0.0",
+  "description": "Spec Driven Development pipeline for Claude Code — spec-creator, implementation-planner, implementer, plan-verifier plus run-plan and workflow-retro skills.",
+  "author": {
+    "name": "vpmoon",
+    "url": "https://github.com/vpmoon"
+  },
+  "repository": "https://github.com/vpmoon/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "spec-driven-development",
+    "sdd",
+    "planning",
+    "implementation",
+    "verification",
+    "workflow"
+  ],
+  "skills": ["./skills/"],
+  "agents": [
+    "./agents/spec-creator.md",
+    "./agents/implementation-planner.md",
+    "./agents/implementer.md",
+    "./agents/plan-verifier.md"
+  ],
+  "dependencies": [
+    "engineering-paved-path@dev-digest-ai-marketplace",
+    "research-tools@dev-digest-ai-marketplace",
+    "architecture-review@dev-digest-ai-marketplace"
+  ]
+}

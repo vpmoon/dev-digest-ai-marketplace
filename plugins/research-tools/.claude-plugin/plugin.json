@@ -1,0 +1,19 @@
+{
+  "name": "research-tools",
+  "displayName": "Research Tools",
+  "version": "1.0.0",
+  "description": "Read-only researcher agent for codebase, documentation and public-web lookups.",
+  "author": {
+    "name": "vpmoon",
+    "url": "https://github.com/vpmoon"
+  },
+  "repository": "https://github.com/vpmoon/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "read-only",
+    "codebase-search",
+    "web-search"
+  ],
+  "agents": ["./agents/researcher.md"]
+}

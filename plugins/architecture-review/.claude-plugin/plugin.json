@@ -1,0 +1,23 @@
+{
+  "name": "architecture-review",
+  "displayName": "Architecture Review",
+  "version": "1.0.0",
+  "description": "Evidence-grounded, read-only architecture reviewer. Audits a diff or module against dependency-rule, ports/adapters, composition-root and response-schema discipline.",
+  "author": {
+    "name": "vpmoon",
+    "url": "https://github.com/vpmoon"
+  },
+  "repository": "https://github.com/vpmoon/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "architecture",
+    "code-review",
+    "onion",
+    "ports-and-adapters",
+    "dependency-rule"
+  ],
+  "agents": ["./agents/architecture-reviewer.md"],
+  "dependencies": [
+    "engineering-paved-path@dev-digest-ai-marketplace"
+  ]
+}
