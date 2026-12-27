@@ -1,8 +1,8 @@
 {
   "name": "engineering-paved-path",
   "displayName": "Engineering Paved Path",
-  "version": "1.0.0",
-  "description": "Opinionated React, Next.js, Fastify, architecture, testing and security skills for generic TypeScript projects.",
+  "version": "1.1.0",
+  "description": "Opinionated React, Next.js, Fastify, architecture, testing, security and git-hygiene skills for generic TypeScript projects.",
   "author": {
     "name": "vpmoon",
     "url": "https://github.com/vpmoon"
@@ -16,7 +16,8 @@
     "architecture",
     "testing",
     "security",
-    "typescript"
+    "typescript",
+    "conventional-commits"
   ],
   "skills": ["./skills/"]
 }
