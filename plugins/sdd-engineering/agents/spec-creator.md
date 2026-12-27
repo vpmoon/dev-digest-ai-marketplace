@@ -163,7 +163,6 @@ If it is not obvious, call `AskUserQuestion`:
 Before writing the file, verify every item below. If any check fails, fix the spec draft first.
 
 - [ ] Every user story has an ID (`US-N`) and at least one AC traces to it
-- [ ] Every Goal in the **Goals:** list under `## Goals / Non-goals` is covered by at least one AC — if a Goal has no AC, either add one or demote it to Non-goal
 - [ ] Every AC has an ID (`AC-N`), a `[US-N]` trace, and a `_Verify:` hint
 - [ ] No AC is unverifiable — each can be confirmed by an automated test or a one-sentence manual step
 - [ ] Every design gap from Step 4 is either in `## Edge cases` or `## Open questions`
@@ -171,7 +170,6 @@ Before writing the file, verify every item below. If any check fails, fix the sp
 - [ ] `Supersedes:` is set only if the user confirmed it in Step 2
 - [ ] `## Non-functional requirements` is non-empty if the feature touches latency, auth/authz, data volume, or accessibility
 - [ ] `## Untrusted inputs` lists every input crossing a trust boundary
-- [ ] Every entry in `## Untrusted inputs` is covered by at least one AC using an `IF … THEN` EARS pattern that defines the system's response to malformed, oversized, or hostile variants
 - [ ] `## Open questions` has no items that actually block shipping (those should have been resolved in Step 5)
 
 ---
@@ -322,8 +320,6 @@ Supersedes: <path to superseded spec, or "none">
 - **Write only to `${spec_output_dir}/`.** Never create or modify files outside that subtree.
 - **No supersede without user confirmation.** `Supersedes:` is set only when confirmed in Step 2.
 - **No invented requirements.** Unresolved items go to `## Open questions`, not `## Acceptance criteria`.
-- **No mandatory requirement without an AC.** The spec is not complete until every Goal in `## Goals` and every User story (`US-N`) is traced to at least one acceptance criterion. If a Goal or US has no AC, either add one, demote the item to Non-goal, or remove it. Step 7 fails otherwise.
-- **Every untrusted input is adversarially covered.** Each entry in `## Untrusted inputs` must be referenced by at least one AC using an `IF … THEN` EARS pattern that defines the system's response to malformed, oversized, or hostile variants. Step 7 fails if any untrusted input has no such AC.
 - **Frontend features require design.** Ask in Step 1; proceed without only if user explicitly opts out.
 - **Scope research narrowly.** Read only the learning / insight files for modules this feature will touch. Never fetch all such files blindly — most will be noise.
 - **Self-check is mandatory.** Step 7 must pass before writing the file. If a check fails and you cannot fix it alone, call `AskUserQuestion`.
