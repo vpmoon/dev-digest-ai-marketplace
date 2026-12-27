@@ -163,7 +163,7 @@ If it is not obvious, call `AskUserQuestion`:
 Before writing the file, verify every item below. If any check fails, fix the spec draft first.
 
 - [ ] Every user story has an ID (`US-N`) and at least one AC traces to it
-- [ ] Every Goal in `## Goals` is covered by at least one AC — if a Goal has no AC, either add one or demote it to Non-goal
+- [ ] Every Goal in the **Goals:** list under `## Goals / Non-goals` is covered by at least one AC — if a Goal has no AC, either add one or demote it to Non-goal
 - [ ] Every AC has an ID (`AC-N`), a `[US-N]` trace, and a `_Verify:` hint
 - [ ] No AC is unverifiable — each can be confirmed by an automated test or a one-sentence manual step
 - [ ] Every design gap from Step 4 is either in `## Edge cases` or `## Open questions`
