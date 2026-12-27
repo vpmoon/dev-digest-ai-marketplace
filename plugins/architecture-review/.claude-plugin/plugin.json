@@ -1,6 +1,5 @@
 {
   "name": "architecture-review",
-  "displayName": "Architecture Review",
   "version": "1.0.0",
   "description": "Evidence-grounded, read-only architecture reviewer. Audits a diff or module against dependency-rule, ports/adapters, composition-root and response-schema discipline.",
   "author": {

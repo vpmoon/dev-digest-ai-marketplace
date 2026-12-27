@@ -1,6 +1,6 @@
 ---
 name: workflow-retro
-description: Post-workflow retrospective skill. Run after any multi-agent SDD pipeline (sdd-engineering:spec-creator → sdd-engineering:implementation-planner → sdd-engineering:run-plan) or any other multi-agent session. Reconstructs the agent execution timeline from conversation context, measures token spend, identifies duplication, rework, blocked steps, and prompt quality issues, then produces a structured retrospective report. Also surfaces learning candidates for your project's documentation ready to paste. Trigger terms: retrospective, retro, workflow retro, session retro.
+description: "Post-workflow retrospective skill. Run after any multi-agent SDD pipeline (sdd-engineering:spec-creator → sdd-engineering:implementation-planner → sdd-engineering:run-plan) or any other multi-agent session. Reconstructs the agent execution timeline from conversation context, measures token spend, identifies duplication, rework, blocked steps, and prompt quality issues, then produces a structured retrospective report. Also surfaces learning candidates for your project's documentation ready to paste. Trigger terms: retrospective, retro, workflow retro, session retro."
 metadata:
   tags: workflow, retrospective, observability, insights, sdd
 ---

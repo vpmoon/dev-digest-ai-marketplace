@@ -1,6 +1,5 @@
 {
   "name": "research-tools",
-  "displayName": "Research Tools",
   "version": "1.0.0",
   "description": "Read-only researcher agent for codebase, documentation and public-web lookups.",
   "author": {

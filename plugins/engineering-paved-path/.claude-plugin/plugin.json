@@ -1,6 +1,5 @@
 {
   "name": "engineering-paved-path",
-  "displayName": "Engineering Paved Path",
   "version": "1.1.0",
   "description": "Opinionated React, Next.js, Fastify, architecture, testing, security and git-hygiene skills for generic TypeScript projects.",
   "author": {

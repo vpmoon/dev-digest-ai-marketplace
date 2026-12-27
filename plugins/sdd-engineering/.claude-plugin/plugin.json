@@ -1,6 +1,5 @@
 {
   "name": "sdd-engineering",
-  "displayName": "SDD Engineering",
   "version": "1.0.0",
   "description": "Spec Driven Development pipeline for Claude Code — spec-creator, implementation-planner, implementer, plan-verifier plus run-plan and workflow-retro skills.",
   "author": {
